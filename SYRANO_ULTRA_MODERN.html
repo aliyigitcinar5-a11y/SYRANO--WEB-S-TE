@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090708">
+<title>SYRANO SMP | Minecraft Java & Bedrock Sunucusu</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="SYRANO SMP; Minecraft Java ve Bedrock oyuncularını bir araya getiren topluluk sunucusu. Sunucu özelliklerini, marketi, sıralamayı ve Discord topluluğunu keşfet.">
+<meta name="keywords" content="SYRANO, SYRANO SMP, Syrano Minecraft, Minecraft SMP, Minecraft Java, Minecraft Bedrock, Türk Minecraft sunucusu">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://syranoo.github.io/syrano/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="SYRANO SMP">
+<meta property="og:title" content="SYRANO SMP | Minecraft Java & Bedrock Sunucusu">
+<meta property="og:description" content="Minecraft maceranı SYRANO SMP topluluğunda başlat.">
+<meta property="og:url" content="https://syranoo.github.io/syrano/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SYRANO SMP">
+<meta name="twitter:description" content="Minecraft Java ve Bedrock topluluk sunucusu.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SYRANO SMP",
+  "alternateName": ["SYRANO", "Syrano Minecraft"],
+  "url": "https://syranoo.github.io/syrano/",
+  "inLanguage": "tr-TR",
+  "description": "Minecraft Java ve Bedrock oyuncularını bir araya getiren SYRANO SMP topluluk sitesi."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+
+
+
+
+
+
+<style id="syrano-new-design">
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#08090d;--bg2:#0d1018;--panel:#111620;--panel2:#151c29;--line:rgba(255,255,255,.09);
+ --text:#f4f6fb;--muted:#929bad;--violet:#8b5cf6;--cyan:#50e3d0;--lime:#c6f36b;
+ --radius:22px;--shadow:0 24px 80px rgba(0,0,0,.38)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,rgba(139,92,246,.17),transparent 34%),radial-gradient(ellipse at 88% 28%,rgba(80,227,208,.10),transparent 30%),linear-gradient(180deg,#090a10,#08090d 60%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.container{width:min(1200px,calc(100% - 44px));margin-inline:auto}.muted{color:var(--muted)}
+.gradient-text{background:linear-gradient(100deg,var(--lime),var(--cyan),#b49aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(145deg,rgba(23,29,42,.92),rgba(13,17,26,.92));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+/* Navigation */
+header{position:sticky;top:0;z-index:100;background:rgba(8,9,13,.82);backdrop-filter:blur(22px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;font:700 19px 'Space Grotesk';letter-spacing:.4px;white-space:nowrap}
+.brand-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),#4b35a7);color:#fff;box-shadow:0 8px 30px #8b5cf644;font-weight:900}
+.navlinks{display:flex;align-items:center;gap:27px}.navlinks a{font-size:12px;font-weight:700;color:#aab2c2;transition:.2s}.navlinks a:hover{color:var(--lime)}
+.nav-actions{display:flex;align-items:center;gap:9px}.nav-launch-date{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;border:1px solid transparent;background:var(--lime);color:#10130a;font-weight:800;font-size:12px;letter-spacing:.2px;transition:.22s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 30px #c6f36b22}
+.btn.secondary{background:rgba(255,255,255,.045);color:var(--text);border-color:var(--line)}.btn.cyan{background:var(--cyan);color:#071311}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:26px}
+.nav-auth-area,.nav-auth-buttons{display:flex;align-items:center;gap:8px}
+/* Hero */
+.hero{min-height:720px;padding:92px 0 82px;position:relative;display:flex;align-items:center;overflow:hidden}
+.hero:before{content:"";position:absolute;width:650px;height:650px;right:-160px;top:10px;border-radius:50%;border:1px solid rgba(139,92,246,.13);box-shadow:0 0 0 65px rgba(139,92,246,.025),0 0 0 130px rgba(80,227,208,.018)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:62px;align-items:center}
+.eyebrow,.tag,.hero-kicker{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.eyebrow{padding:10px 14px;border:1px solid #c6f36b30;border-radius:99px;background:#c6f36b0c}
+.dot,.chip-pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+.hero h1{font:700 clamp(54px,7.5vw,98px)/.94 'Space Grotesk';letter-spacing:-5px;margin:25px 0 22px;max-width:720px}
+.hero-copy>p{max-width:570px;color:#a7afbf;font-size:15px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-proof{display:flex;align-items:center;gap:16px;margin-top:36px;color:#8e98aa;font-size:11px}
+.proof-avatars{display:flex}.proof-avatars>*{margin-left:-8px;border:2px solid var(--bg);border-radius:50%}.proof-line{height:1px;width:34px;background:#424a58}.proof-date{color:var(--lime);font-weight:800}
+.hero-visual{position:relative;min-height:460px;display:grid;place-items:center}
+.world-window{width:min(100%,510px);height:390px;position:relative;overflow:hidden;border-radius:26px;border:1px solid #ffffff24;background:linear-gradient(155deg,#202d4b,#111827 58%,#10151c);box-shadow:0 35px 100px #0009,0 0 80px #8b5cf622;transform:rotate(2deg)}
+.window-top,.window-bottom{position:absolute;z-index:5;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:17px 20px;background:#090d16aa;backdrop-filter:blur(12px);font-size:10px;color:#c5cede;letter-spacing:1px}
+.window-top{top:0}.window-bottom{bottom:0}.window-dots{display:flex;gap:6px}.window-dots i{width:7px;height:7px;border-radius:50%;background:#647087}
+.voxel-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#18243e 0%,#53617a 48%,#202d3a 49%,#101820 100%)}
+.scene-sun{position:absolute;width:75px;height:75px;border-radius:50%;background:#d5e8b4;right:17%;top:18%;box-shadow:0 0 70px #c6f36b88}
+.mountain{position:absolute;bottom:25%;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:190px solid #25374b}
+.mountain-back{left:0;transform:scale(1.2);border-bottom-color:#34485d}.mountain-front{right:-50px;border-bottom-color:#1d2d3a}
+.scene-ground{position:absolute;bottom:0;left:0;right:0;height:29%;background:linear-gradient(180deg,#293b35,#111d1c)}
+.scene-water{position:absolute;bottom:0;left:34%;width:42%;height:24%;background:linear-gradient(180deg,#397d82aa,#182f40);transform:skewY(-9deg);border-top:2px solid #a1ded4}
+.voxel-tree{position:absolute;bottom:26%;width:24px;height:95px;background:#503c2c}.voxel-tree:before{content:"";position:absolute;width:95px;height:80px;left:-35px;top:-62px;background:#253f39;clip-path:polygon(50% 0,100% 50%,75% 50%,100% 100%,0 100%,25% 50%,0 50%)}
+.tree-a{left:17%}.tree-b{right:15%;transform:scale(.75)}
+.voxel-tower{position:absolute;bottom:26%;right:37%;width:52px;height:130px;background:repeating-linear-gradient(0deg,#6c7180 0 25px,#434b5c 25px 27px);border:2px solid #a2a9b7}
+.hero-orbit,.visual-ring,.floating-chip{position:absolute}.visual-ring{width:500px;height:500px;border:1px solid #8b5cf62e;border-radius:50%;pointer-events:none}.ring-a{transform:scale(.86)}.ring-b{transform:scale(1.08);border-color:#50e3d01c}
+.floating-chip{z-index:7;padding:12px 16px;border:1px solid var(--line);border-radius:13px;background:#101722ed;box-shadow:var(--shadow);font-size:10px;font-weight:800;letter-spacing:.6px}.chip-top{top:13%;right:-4%}.chip-bottom{bottom:13%;left:-5%}
+.quick-stats{padding:0 0 45px}.quick-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;background:#10141e;overflow:hidden}
+.quick-stats-grid>*{padding:24px 27px;border-right:1px solid var(--line)}.quick-stats-grid>*:last-child{border:0}.quick-icon{font-size:21px;color:var(--lime)}
+/* Sections */
+section:not(.hero):not(.quick-stats){padding:94px 0;position:relative}
+.section-head{max-width:700px;margin:0 auto 42px;text-align:center}.section-head h2,.section-head h3{font:700 clamp(34px,5vw,56px)/1.04 'Space Grotesk';letter-spacing:-2px;margin:15px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.connect-panel{padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}.connect-address{display:flex;align-items:center;gap:14px;padding:16px 18px;background:#080c13;border:1px solid var(--line);border-radius:13px;font:700 14px 'Space Grotesk'}
+.connect-label{font-size:10px;color:var(--lime);letter-spacing:1.5px;font-weight:800}.copy-ip-btn{border:0;border-radius:9px;padding:10px 13px;background:var(--lime);font-weight:900;color:#111}
+.network-section{background:linear-gradient(180deg,transparent,#10131b55,transparent)}
+.mode-grid,.features-grid,.sponsor-grid,.notice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mode-card,.feature,.sponsor-card,.notice,.rank{padding:27px;position:relative;overflow:hidden;transition:.25s}
+.mode-card:hover,.feature:hover,.sponsor-card:hover,.rank:hover{transform:translateY(-6px);border-color:#c6f36b55}
+.mode-card:before,.sponsor-card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--lime));opacity:.8}
+.mode-icon,.feature-icon,.sponsor-card-icon,.notice-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#c6f36b12;color:var(--lime);font-size:22px;margin-bottom:20px}
+.mode-kicker,.mode-topline,.sponsor-tier{font-size:9px;color:var(--lime);font-weight:900;letter-spacing:1.8px}
+.mode-card h3,.feature h3,.sponsor-card h3,.notice h3,.rank h3{font:700 22px 'Space Grotesk';margin:12px 0}
+.mode-card p,.feature p,.sponsor-card p,.notice p,.rank p{color:var(--muted);font-size:13px;line-height:1.8}
+.mode-status{font-size:10px;color:var(--cyan);font-weight:800}.mode-link{display:inline-block;margin-top:18px;color:var(--lime);font-size:11px;font-weight:900}
+.feature{min-height:205px}.feature-icon{font-size:20px}
+.world .container,.players .container{position:relative}
+.players-panel{padding:30px}.panel-title{font:700 20px 'Space Grotesk';margin-bottom:20px}
+.leaderboard-section{background:radial-gradient(ellipse at 50% 40%,#8b5cf610,transparent 60%)}
+.rank{padding:30px}.rank-top{font-size:9px;letter-spacing:1.6px;color:var(--lime);font-weight:900}.rank h3{font-size:30px}.price{font:700 28px 'Space Grotesk';margin:18px 0}
+.rank ul,.sponsor-card ul{list-style:none;padding:0;margin:20px 0}.rank li,.sponsor-card li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;color:#bac2d0}.rank li:before,.sponsor-card li:before{content:"✦";color:var(--lime);margin-right:9px}
+.rank.featured,.sponsor-card-featured{border-color:#8b5cf677;box-shadow:0 20px 70px #8b5cf61a}
+.rank-owners{padding:28px;margin-top:24px}.rank-owners-head{text-align:center}.rank-owners-list{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.founder-panel{display:none;margin-top:25px;padding:25px;border:1px solid #c6f36b55;border-radius:18px;background:#151b19}
+.sponsor-card{min-height:330px}.sponsor-disclaimer{max-width:780px;margin:24px auto 0;text-align:center;color:#8993a4;font-size:11px;line-height:1.8}
+.notice{display:flex;gap:15px;align-items:flex-start}.notice-icon{flex:0 0 45px;width:45px;height:45px;margin:0}
+.community-section{overflow:hidden}.community-orb{position:absolute;width:420px;height:420px;border-radius:50%;background:#8b5cf61a;filter:blur(90px);right:-130px;top:5%}
+.community-panel{padding:55px;text-align:center;position:relative;overflow:hidden}.community-panel h2{font:700 clamp(36px,5vw,62px)/1 'Space Grotesk';letter-spacing:-3px;margin:15px 0}
+footer{padding:35px 0;border-top:1px solid var(--line);background:#090b10}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#8e98aa;font-size:11px}
+/* Forms and dialogs */
+.field{display:flex;flex-direction:column;gap:8px;margin:14px 0}.field label{font-size:11px;color:#aeb8c8;font-weight:700}.field input,.field textarea,.field select,input,textarea,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#090d14;color:var(--text);outline:none}.field input:focus,.field textarea:focus,input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px #8b5cf622}
+.modal{display:none;position:fixed;inset:0;z-index:300;background:#03050bd9;backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:20px}.modal.active,.modal.show{display:flex}.modal-card{width:min(480px,100%);max-height:90vh;overflow:auto;padding:30px;background:#111722;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);position:relative}.close{position:absolute;right:17px;top:14px;border:0;background:none;color:#aab2c2;font-size:25px}
+.intro-logo{font:700 44px 'Space Grotesk';letter-spacing:4px}.intro-sub{color:var(--muted);font-size:10px;letter-spacing:3px}
+#intro,.intro{background:#08090d!important}
+@media(max-width:980px){.navlinks{gap:14px}.navlinks a{font-size:11px}.hero-grid{gap:28px}.hero h1{font-size:clamp(50px,8vw,76px)}.world-window{height:340px}.mode-grid,.features-grid,.sponsor-grid,.notice-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .container{width:min(100% - 30px,600px)}.nav{height:70px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#0c1018;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open,.navlinks.active{display:flex}.navlinks a{padding:10px 5px;font-size:13px}.nav-actions .btn{padding:10px 12px;font-size:10px}
+ .hero{padding:75px 0 55px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:38px}.hero h1{font-size:clamp(48px,13vw,76px);letter-spacing:-3px}.hero-copy>p{font-size:14px}.hero-visual{min-height:340px}.world-window{height:300px;width:94%}.floating-chip{font-size:9px}.chip-top{right:0}.chip-bottom{left:0}
+ .quick-stats-grid{grid-template-columns:repeat(2,1fr)}.quick-stats-grid>*{padding:18px;border-bottom:1px solid var(--line)}.quick-stats-grid>*:nth-child(2){border-right:0}.quick-stats-grid>*:nth-child(3),.quick-stats-grid>*:nth-child(4){border-bottom:0}
+ section:not(.hero):not(.quick-stats){padding:65px 0}.section-head{margin-bottom:30px}.section-head h2{font-size:38px}
+ .mode-grid,.features-grid,.sponsor-grid,.notice-grid{grid-template-columns:1fr}.connect-panel{padding:22px;display:block}.connect-address{margin-top:18px;flex-wrap:wrap;font-size:12px}.community-panel{padding:35px 20px}.footer-inner{flex-direction:column;text-align:center}.rank{padding:24px}
+}
+@media(max-width:420px){.nav-actions .btn.secondary{display:none}.hero h1{font-size:46px}.hero-buttons .btn{width:100%}.world-window{height:260px}.hero-visual{min-height:290px}.connect-address{font-size:10px}}
+
+
+/* TYPOGRAPHY + SPACING REFINEMENT */
+html{scroll-padding-top:105px}
+body{line-height:1.65;letter-spacing:0}
+.container{width:min(1160px,calc(100% - 64px))}
+p,li,label,.muted{overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+p{line-height:1.85}
+h1,h2,h3,h4{word-break:normal;overflow-wrap:normal;hyphens:none;line-height:1.12!important;letter-spacing:-.7px!important}
+.hero h1{font-size:clamp(58px,6.4vw,88px)!important;line-height:1.04!important;letter-spacing:-2.4px!important;max-width:680px;margin:28px 0}
+.hero-copy>p{max-width:540px;font-size:16px;line-height:1.95}
+.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(390px,.98fr);gap:54px}
+.hero{padding:100px 0 90px}
+.hero-buttons{gap:14px;margin-top:34px}
+.hero-proof{margin-top:42px;gap:18px;flex-wrap:wrap}
+.hero-visual{min-width:0;padding:20px}
+.world-window{width:100%;max-width:500px}
+section:not(.hero):not(.quick-stats){padding:108px 0}
+.section-head{max-width:760px;margin:0 auto 54px;padding:0 12px}
+.section-head h2,.section-head h3{font-size:clamp(36px,4.5vw,54px)!important;line-height:1.12!important;letter-spacing:-1.6px!important;margin:20px 0}
+.section-head p{max-width:620px;margin:0 auto;font-size:15px;line-height:1.9}
+.tag,.eyebrow,.hero-kicker{line-height:1.5;letter-spacing:1.6px}
+.mode-grid,.features-grid,.sponsor-grid,.notice-grid{gap:24px}
+.mode-card,.feature,.sponsor-card,.notice,.rank{padding:32px;min-width:0}
+.mode-card h3,.feature h3,.sponsor-card h3,.notice h3,.rank h3{font-size:23px;line-height:1.25!important;letter-spacing:-.4px!important;margin:15px 0 12px}
+.mode-card p,.feature p,.sponsor-card p,.notice p,.rank p{font-size:14px;line-height:1.9}
+.feature{min-height:225px}
+.rank{padding:34px}
+.rank h3{font-size:32px}
+.rank li,.sponsor-card li{font-size:13px;line-height:1.7;padding:11px 0}
+.price{line-height:1.2;margin:22px 0}
+.sponsor-card{min-height:360px}
+.sponsor-disclaimer{font-size:12px;line-height:1.9}
+.quick-stats-grid>*{padding:28px 32px}
+.connect-panel{padding:40px;gap:32px}
+.connect-copy{min-width:0;max-width:520px}
+.connect-copy h2,.connect-copy h3{line-height:1.2!important}
+.connect-address{gap:16px;flex-wrap:wrap;overflow-wrap:anywhere;line-height:1.5}
+.players-panel,.rank-owners{padding:34px}
+.notice{gap:20px}
+.notice>div:last-child{min-width:0}
+.community-panel{padding:72px 45px}
+.community-panel h2{line-height:1.12!important;letter-spacing:-1.8px!important}
+.footer-inner{padding:8px 0;line-height:1.8;flex-wrap:wrap}
+.btn{line-height:1.35;white-space:normal;text-align:center}
+.nav{gap:22px}
+.navlinks{gap:22px}
+.navlinks a{white-space:nowrap;line-height:1.4}
+.modal-card{line-height:1.7}
+.modal-card h2,.modal-card h3{line-height:1.2!important;margin:0 32px 20px 0}
+.field{gap:10px;margin:18px 0}
+.field label{line-height:1.5}
+@media(max-width:980px){
+ .container{width:min(100% - 44px,850px)}
+ .hero-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .hero h1{font-size:clamp(52px,6.8vw,70px)!important}
+ .navlinks{gap:12px}
+ .navlinks a{font-size:10px}
+ section:not(.hero):not(.quick-stats){padding:84px 0}
+ .mode-card,.feature,.sponsor-card,.notice,.rank{padding:26px}
+}
+@media(max-width:760px){
+ .container{width:calc(100% - 36px)}
+ .hero{padding:72px 0 60px}
+ .hero-grid{grid-template-columns:1fr;gap:30px}
+ .hero h1{font-size:clamp(46px,11.5vw,68px)!important;line-height:1.05!important;letter-spacing:-1.8px!important;margin:22px 0}
+ .hero-copy>p{font-size:14px;line-height:1.9}
+ .hero-visual{min-height:300px;padding:8px 14px}
+ .world-window{height:290px}
+ section:not(.hero):not(.quick-stats){padding:72px 0}
+ .section-head{margin-bottom:34px;padding:0 4px}
+ .section-head h2,.section-head h3{font-size:clamp(32px,8vw,43px)!important;letter-spacing:-1px!important}
+ .section-head p{font-size:14px}
+ .mode-grid,.features-grid,.sponsor-grid,.notice-grid{grid-template-columns:1fr;gap:16px}
+ .mode-card,.feature,.sponsor-card,.notice,.rank{padding:25px}
+ .feature{min-height:0}
+ .sponsor-card{min-height:0}
+ .connect-panel{padding:24px;display:flex;flex-direction:column;align-items:stretch}
+ .connect-address{font-size:12px}
+ .quick-stats-grid>*{padding:20px 16px}
+ .community-panel{padding:44px 22px}
+ .community-panel h2{font-size:clamp(34px,9vw,48px)!important}
+ .footer-inner{gap:12px}
+}
+@media(max-width:420px){
+ .container{width:calc(100% - 28px)}
+ .hero h1{font-size:44px!important}
+ .hero-buttons{display:grid;grid-template-columns:1fr}
+ .hero-buttons .btn{width:100%}
+ .world-window{height:250px}
+ .quick-stats-grid>*{padding:17px 12px}
+ .quick-stats-grid{font-size:12px}
+ .connect-address{font-size:10px}
+ .modal-card{padding:24px 20px}
+}
+
+
+</head>
+
+<body>
+
+<div id="intro">
+  <div>
+    <div class="intro-logo">SYRANO</div>
+    <div class="intro-sub">YOUR WORLD · YOUR RULES</div>
+  </div>
+</div>
+
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="brand-icon">S</span>
+      <span>SYRANO <span class="gradient-text">SMP</span></span>
+    </a>
+
+    <nav class="navlinks" id="navlinks">
+      <a href="#home">ANA SAYFA</a>
+      <a href="#modes">SMP</a>
+      <a href="#players">OYUNCULAR</a>
+      <a href="#sponsors">SPONSOR</a>
+      <a href="#market">MARKET</a>
+      <a href="#community">TOPLULUK</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="nav-auth-area">
+        <div class="nav-auth-buttons">
+          <button class="btn secondary" id="loginNav" onclick="openAuth('login')">GİRİŞ YAP</button>
+          <button class="btn" id="registerNav" onclick="openAuth('register')">KAYIT OL</button>
+        </div>
+        <div class="nav-launch-date" aria-label="SYRANO SMP açılış tarihi">
+          <div class="nav-date-track">
+            <span>✦ SYRANO SMP BÜYÜK AÇILIŞ</span>
+            <strong>15–20 ARALIK 2026</strong>
+            <span>✦ YENİ SEZON</span>
+            <strong>15–20 ARALIK 2026</strong>
+          </div>
+        </div>
+      </div>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> TÜRKİYE'NİN YENİ SMP DENEYİMİ</div>
+      <div class="hero-kicker">YOUR WORLD. YOUR RULES.</div>
+      <h1>SADECE<br>OYNA<span class="gradient-text">MA.</span><br><span class="gradient-text">İZ BIRAK.</span></h1>
+      <p>SYRANO SMP dünyasına adım at. Kendi üssünü kur, ekonomini büyüt, dostlarınla takım ol ve her macerada kendi hikâyeni yaz.</p>
+      <div class="hero-buttons">
+        <a class="btn hero-primary" href="#world">DÜNYAYI KEŞFET <span>↗</span></a>
+        <a class="btn secondary hero-discord" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener"><span class="discord-mark">◈</span> DISCORD'A KATIL</a>
+      </div>
+      <div class="hero-proof"><span class="proof-avatars"><i>S</i><i>M</i><i>X</i></span><span><b>SYRANO TOPLULUĞU</b><small>Macera burada başlıyor.</small></span><span class="proof-line"></span><span class="proof-date">SEZON 01 · 2026</span></div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-glow"></div>
+      <div class="floating-chip chip-top"><span class="chip-pulse"></span> YENİ SEZON · 2026</div>
+      <div class="world-window">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>SYRANO SMP / WORLD-01</span><b>LIVE SOON</b></div>
+        <div class="voxel-scene">
+          <div class="scene-sun"></div><div class="scene-moon"></div>
+          <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="voxel-tower"><i></i><i></i><i></i><i></i></div>
+          <div class="voxel-tree tree-a"><i></i><b></b></div><div class="voxel-tree tree-b"><i></i><b></b></div>
+          <div class="scene-ground"></div><div class="scene-water"></div>
+          <div class="scene-caption"><small>EXPLORE THE UNKNOWN</small><strong>YOUR NEXT<br>ADVENTURE.</strong></div>
+</div>
+        <div class="window-bottom"><div><span class="tiny-label">SYRANO SMP NETWORK</span><strong>SEZON 01 · YAKINDA</strong></div><div class="window-icon">✦</div></div>
+      </div>
+      <div class="floating-chip chip-bottom"><span>✦</span> JAVA + BEDROCK DESTEĞİ</div>
+      <div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div>
+    </div>
+  </div>
+</section>
+
+<section class="quick-stats" aria-label="SYRANO SMP özellikleri">
+  <div class="container quick-stats-grid">
+    <div><span class="quick-icon">⚔</span><span><b>PVP ARENASI</b><small>Rekabet ve mücadele</small></span></div>
+    <div><span class="quick-icon">◇</span><span><b>OYUNCU EKONOMİSİ</b><small>Ticaretini kendin yönet</small></span></div>
+    <div><span class="quick-icon">▦</span><span><b>ÖZEL DÜNYA</b><small>Kendi hikâyeni oluştur</small></span></div>
+    <div><span class="quick-icon">✧</span><span><b>TOPLULUK</b><small>Birlikte daha güçlü</small></span></div>
+  </div>
+</section>
+
+<section id="connect" class="connect-section">
+  <div class="container">
+    <div class="connect-panel glass">
+      <div class="connect-copy">
+        <div class="tag">JOIN THE SERVER</div>
+        <h2>SYRANO DÜNYASINA <span class="gradient-text">BAĞLAN.</span></h2>
+        <p>Sunucu açıldığında Java ve Bedrock bağlantı bilgileri burada yayınlanacak. Adresleri tek dokunuşla kopyalayabileceksin.</p>
+      </div>
+      <div class="connect-addresses">
+        <div class="connect-address">
+          <div>
+            <span class="connect-label">JAVA EDITION · SERVER IP</span>
+            <strong id="serverAddress">AÇILIŞTA AÇIKLANACAK</strong>
+          </div>
+          <button class="copy-ip-btn" type="button" onclick="copyIP('java')" aria-label="Java IP adresini kopyala">⧉</button>
+        </div>
+        <div class="connect-address">
+          <div>
+            <span class="connect-label">BEDROCK EDITION · SERVER ADDRESS</span>
+            <strong id="bedrockAddress">AÇILIŞTA AÇIKLANACAK</strong>
+            <small id="bedrockPortLabel">Port: Açılışta açıklanacak</small>
+          </div>
+          <button class="copy-ip-btn" type="button" onclick="copyIP('bedrock')" aria-label="Bedrock adresini kopyala">⧉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modes" class="network-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">SYRANO NETWORK</div>
+      <h2>OYUNUN <span class="gradient-text">MERKEZİ</span></h2>
+      <p>Tek bir topluluk, birlikte büyüyen yepyeni bir macera.</p>
+    </div>
+    <div class="mode-grid">
+      <article class="mode-card mode-main">
+        <div class="mode-topline"><span class="mode-icon">✦</span><span class="mode-status">ANA OYUN MODU</span></div>
+        <div class="mode-art survival-art"><span class="pixel-sun"></span><span class="pixel-mountain"></span><span class="pixel-ground"></span></div>
+        <div class="mode-content">
+          <span class="mode-kicker">SEZON 01</span>
+          <h3>SURVIVAL SMP</h3>
+          <p>Kendi üssünü kur, kaynaklarını topla, arkadaşlarınla takım ol ve SYRANO dünyasında kendi hikâyeni yaz.</p>
+          <a href="#connect" class="mode-link">SUNUCUYA KATIL <span>↗</span></a>
+        </div>
+      </article>
+      <article class="mode-card">
+        <div class="mode-topline"><span class="mode-icon">◇</span><span class="mode-status soon">CROSS-PLAY</span></div>
+        <div class="mode-art cross-art"><span class="cross-cube">S</span><span class="cross-orbit"></span></div>
+        <div class="mode-content">
+          <span class="mode-kicker">JAVA + BEDROCK</span>
+          <h3>TEK TOPLULUK</h3>
+          <p>Desteklenen Java ve Bedrock oyuncuları aynı toplulukta buluşsun. Bağlantı ayrıntıları açılışta duyurulacak.</p>
+          <a href="#connect" class="mode-link">BAĞLANTI BİLGİLERİ <span>↗</span></a>
+        </div>
+      </article>
+      <article class="mode-card">
+        <div class="mode-topline"><span class="mode-icon">⌁</span><span class="mode-status soon">SEZON BOYUNCA</span></div>
+        <div class="mode-art community-art"><span class="community-orb orb-one"></span><span class="community-orb orb-two"></span><span class="community-star">✦</span></div>
+        <div class="mode-content">
+          <span class="mode-kicker">ETKİNLİKLER & EKONOMİ</span>
+          <h3>TOPLULUK</h3>
+          <p>Oyuncu ticareti, topluluk etkinlikleri ve sezon boyunca açıklanacak sürprizlerle maceraya katıl.</p>
+          <a href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener" class="mode-link">DISCORD'A KATIL <span>↗</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="vote" class="vote-section">
+  <div class="container">
+    <div class="vote-panel glass">
+      <div class="vote-copy">
+        <div class="tag">SUPPORT THE SERVER</div>
+        <h2>SYRANO'YU <span class="gradient-text">DESTEKLE.</span></h2>
+        <p>Oylama bağlantıları sunucu açılışında eklenecek. Böylece doğru bağlantılardan oy verebilir ve varsa ödülleri takip edebilirsin.</p>
+        <div class="vote-note"><span class="vote-pulse"></span> OYLAMA SİSTEMİ AÇILIŞTA AKTİF OLACAK</div>
+      </div>
+      <div class="vote-side">
+        <label for="votePlayerName">MINECRAFT OYUNCU ADIN</label>
+        <input id="votePlayerName" type="text" maxlength="32" placeholder="Minecraft adını yaz">
+        <div class="vote-actions">
+          <button class="btn" type="button" disabled title="Oylama bağlantıları açılışta eklenecek">OY VERME YAKINDA</button>
+          <a class="btn secondary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">DUYURULARI TAKİP ET</a>
+        </div>
+        <small>Oylama siteleri ve ödül koşulları henüz belirlenmedi.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">WHY SYRANO?</div>
+      <h2>OYUNUN <span class="gradient-text">YENİ SEVİYESİ</span></h2>
+      <p>Macera, rekabet ve topluluk tek bir dünyada buluşuyor.</p>
+    </div>
+
+    <div class="features">
+      <article class="glass feature">
+        <div class="feature-icon">⚔️</div>
+        <h3>Rekabetçi PvP</h3>
+        <p>Diğer oyuncularla mücadele et, yeteneklerini göster ve savaş alanında adını duyur.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">💎</div>
+        <h3>Oyuncu Ekonomisi</h3>
+        <p>Ticaret yap, kaynaklarını değerlendir ve kendi ekonomik gücünü oluştur.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">🏰</div>
+        <h3>Özgür Hayatta Kalma</h3>
+        <p>Kendi üssünü kur, keşfe çık ve dünyada kendi izini bırak.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">🛡️</div>
+        <h3>Güvenli Alanlar</h3>
+        <p>Desteklenen koruma sistemleriyle yapılarını ve emeklerini koru.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">🌐</div>
+        <h3>SYRANO Topluluğu</h3>
+        <p>Duyuruları takip et, Discord'a katıl ve topluluğun bir parçası ol.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="container">
+    <div class="glass world">
+      <div class="world-art"><div class="world-symbol">✦</div></div>
+      <div class="world-copy">
+        <div class="tag gradient-text">ENTER THE WORLD</div>
+        <h2>BU DÜNYA <span class="gradient-text">SENİN.</span></h2>
+        <p>SYRANO SMP'de kendi yolunu çiz. Arkadaşlarınla takım kur, keşfedilmemiş alanlara git ve kendi hikâyeni oluştur.</p>
+        <div class="world-points">
+          <div>✦ Survival deneyimi</div>
+          <div>✦ Oyuncu ekonomisi</div>
+          <div>✦ PvP mücadeleleri</div>
+          <div>✦ Topluluk etkinlikleri</div>
+        </div>
+        <a class="btn" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TOPLULUĞA KATIL ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="players">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">SYRANO COMMUNITY</div>
+      <h2>OYUNCU <span class="gradient-text">MERKEZİ</span></h2>
+      <p>SYRANO topluluğundaki profilleri keşfet.</p>
+    </div>
+    <div class="glass players-panel">
+      <div class="panel-title">
+        <h3>Oyuncu profilleri</h3>
+        <span class="muted" style="font-size:11px" id="playerCount">Yükleniyor...</span>
+      </div>
+      <div class="player-search-wrap">
+        <span>⌕</span>
+        <input id="playerSearch" type="search" placeholder="Oyuncu veya Minecraft adı ara..." aria-label="Oyuncu ara">
+      </div>
+      <div class="player-list" id="playerList">
+        <p class="muted">Oyuncular yükleniyor...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboard" class="leaderboard-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">COMMUNITY RANKINGS</div>
+      <h2>OYUNCU <span class="gradient-text">SIRALAMASI</span></h2>
+      <p>Oyun içi istatistik bağlantısı tamamlandığında gerçek sıralama burada gösterilecek.</p>
+    </div>
+    <div class="leaderboard-preview glass">
+      <div class="leaderboard-symbol">✧</div>
+      <div>
+        <span class="mode-kicker">SEZON 01 · İSTATİSTİKLER</span>
+        <h3>SIRALAMA ÇOK YAKINDA</h3>
+        <p>En çok oynayanlar, en yüksek seviyeler ve sezon başarıları oyun içi veri sistemi bağlandıktan sonra otomatik listelenecek.</p>
+      </div>
+      <a href="#players" class="btn secondary">OYUNCULARI GÖR</a>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">YOUR IDENTITY</div>
+      <h2>SYRANO <span class="gradient-text">PROFİLİN</span></h2>
+      <p>Hesabını yönet ve oyuncu profilini oluştur.</p>
+    </div>
+    <div class="glass profile-box">
+      <img class="profile-avatar" id="myAvatar" src="https://placehold.co/120x120/101a35/42d9ff?text=SYRANO" alt="Profil fotoğrafı">
+      <div>
+        <h3 id="myName">Henüz giriş yapmadın</h3>
+        <p id="myMinecraft">Giriş yaparak SYRANO profilini düzenleyebilirsin.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn" id="editProfileBtn" onclick="openProfile()" style="display:none">PROFİLİ DÜZENLE</button>
+          <button class="btn secondary" id="profileLoginBtn" onclick="openAuth('login')">GİRİŞ YAP</button>
+          <button class="btn secondary" id="logoutBtn" onclick="logout()" style="display:none">ÇIKIŞ YAP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">SYRANO STORE</div>
+      <h2>SYRANO <span class="gradient-text">MARKET</span></h2>
+      <p>Rütbeler hakkında bilgi almak için Discord üzerinden yetkililere ulaş.</p>
+    </div>
+    <div class="market-grid">
+      <article class="glass rank">
+        <div class="rank-top">STARTER RANK</div>
+        <h3>VIP</h3>
+        <p class="muted">SYRANO dünyasına sağlam bir başlangıç.</p>
+        <div class="price">VIP</div>
+        <ul>
+          <li>Özel VIP sohbet etiketi</li>
+          <li>VIP oyuncu profili çerçevesi</li>
+          <li>Günlük ekstra ödül hakkı</li>
+          <li>Özel VIP kit / başlangıç paketi</li>
+          <li>VIP alanı ve topluluk rolü</li>
+        </ul>
+        <a class="btn secondary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">BİLGİ AL</a>
+      </article>
+
+      <article class="glass rank featured">
+        <div class="rank-top">MOST POPULAR · ELITE</div>
+        <h3 class="gradient-text">ELITE</h3>
+        <p class="muted">Daha fazla konfor ve kişiselleştirme.</p>
+        <div class="price">ELITE</div>
+        <ul>
+          <li>VIP özelliklerinin tamamı</li>
+          <li>Özel ELITE sohbet etiketi</li>
+          <li>Geliştirilmiş günlük ödül</li>
+          <li>Özel kit ve kozmetik efektler</li>
+          <li>Ekstra ev / ışınlanma noktası</li>
+          <li>Öncelikli etkinlik kayıt hakkı</li>
+          <li>ELITE profil çerçevesi</li>
+        </ul>
+        <a class="btn" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">BİLGİ AL</a>
+      </article>
+
+      <article class="glass rank">
+        <div class="rank-top">TOP TIER RANK</div>
+        <h3>LEGEND</h3>
+        <p class="muted">SYRANO'nun en üst seviye topluluk ayrıcalıkları.</p>
+        <div class="price">LEGEND</div>
+        <ul>
+          <li>ELITE özelliklerinin tamamı</li>
+          <li>Özel LEGEND sohbet etiketi</li>
+          <li>Özel LEGEND kit ve kozmetikler</li>
+          <li>Daha fazla ev / kişisel alan</li>
+          <li>Özel giriş mesajı ve profil rozeti</li>
+          <li>Etkinliklerde özel ödül kategorisi</li>
+          <li>Destek taleplerinde öncelik</li>
+          <li>LEGEND topluluk rolü</li>
+        </ul>
+        <a class="btn secondary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">BİLGİ AL</a>
+      </article>
+    </div>
+    <div class="glass rank-owners">
+      <div class="rank-owners-head">
+        <div class="tag">SYRANO RANK HOLDERS</div>
+        <h3>RÜTBE <span class="gradient-text">SAHİPLERİ</span></h3>
+        <p class="muted" style="font-size:12px">Onaylanmış VIP, ELITE ve LEGEND oyuncuları.</p>
+      </div>
+      <div class="rank-owners-list" id="rankOwnersList"><p class="muted">Rütbe sahipleri yükleniyor...</p></div>
+    </div>
+    <div class="founder-panel" id="founderPanel">
+      <h3>✦ SYRANO KURUCU PANELİ</h3>
+      <p>Ödemeyi Discord üzerinden kontrol ettikten sonra oyuncuyu buradan ekle. Eklenen rütbe markette herkese görünür.</p>
+      <form class="founder-form" id="rankMemberForm">
+        <div><label for="rankMemberUsername">OYUNCU / MINECRAFT ADI</label><input id="rankMemberUsername" maxlength="32" required placeholder="Oyuncu adı"></div>
+        <div><label for="rankMemberRank">RÜTBE</label><select id="rankMemberRank"><option value="VIP">VIP</option><option value="ELITE">ELITE</option><option value="LEGEND">LEGEND</option></select></div>
+        <button class="btn" type="submit">RÜTBE EKLE</button>
+      </form>
+      <div class="founder-manage-list" id="founderRankList"><p class="muted">Yönetim listesi yükleniyor...</p></div>
+    </div>
+    <p class="muted" style="font-size:11px;text-align:center;margin-top:20px">Rütbe fiyatları ve oyun içi ayrıcalıklar yetkililer tarafından açıklanır. Bu sayfa ödeme almaz.</p>
+  </div>
+</section>
+
+<section id="sponsors" class="sponsors-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">POWERED BY OUR COMMUNITY</div>
+      <h2>SYRANO'YA <span class="gradient-text">SPONSOR OL.</span></h2>
+      <p>Topluluğumuza destek ol, markanı SYRANO topluluğuyla buluştur.</p>
+    </div>
+    <div class="sponsor-intro glass">
+      <div class="sponsor-intro-mark">✦</div>
+      <div>
+        <span class="sponsor-kicker">SYRANO PARTNERS</span>
+        <h3>BU MACERANIN BİR PARÇASI OL.</h3>
+        <p>Sponsorların adı ve logosu, onay sürecinden sonra bu web sitesinde yayınlanır. Sponsor etiketi Minecraft sunucusu açıldığında yetkililer tarafından manuel olarak verilir.</p>
+      </div>
+      <a class="btn sponsor-contact" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">SPONSORLUK İÇİN İLETİŞİM ↗</a>
+    </div>
+    <div class="sponsor-grid">
+      <article class="sponsor-card glass">
+        <div class="sponsor-card-icon">◇</div>
+        <span class="sponsor-tier">COMMUNITY SUPPORTER</span>
+        <h3>BRONZ</h3>
+        <p>SYRANO topluluğuna destek ver ve destekçiler arasında yerini al.</p>
+        <ul><li>Web sitesinde sponsor adı</li><li>Destekçi etiketi</li><li>Onay sonrası yayınlama</li></ul>
+        <a class="btn secondary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TEKLİF AL</a>
+      </article>
+      <article class="sponsor-card glass sponsor-card-featured">
+        <div class="sponsor-card-icon">✦</div>
+        <span class="sponsor-tier">FEATURED PARTNER</span>
+        <h3>GÜMÜŞ</h3>
+        <p>Markanı daha görünür bir sponsor alanında tanıt.</p>
+        <ul><li>Öne çıkan sponsor kartı</li><li>Logo ve kısa tanıtım</li><li>Web sitesi bağlantısı</li></ul>
+        <a class="btn" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TEKLİF AL</a>
+      </article>
+      <article class="sponsor-card glass">
+        <div class="sponsor-card-icon">⬡</div>
+        <span class="sponsor-tier">MAIN PARTNER</span>
+        <h3>ALTIN</h3>
+        <p>SYRANO'nun ana sponsor alanında yer al.</p>
+        <ul><li>Ana sponsor olarak öne çıkma</li><li>Büyük logo ve tanıtım alanı</li><li>Özel sponsor görünümü</li></ul>
+        <a class="btn secondary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TEKLİF AL</a>
+      </article>
+    </div>
+    <p class="sponsor-disclaimer">Paket fiyatı, ödeme yöntemi ve yayınlama süresi yetkililerle görüşülerek netleştirilir. Bu sayfa şu anda doğrudan kart ödemesi almaz. Ödeme doğrulanmadan sponsor etiketi verilmez.</p>
+  </div>
+</section>
+
+<section id="notifications">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">LATEST UPDATES</div>
+      <h2>BİLDİRİM <span class="gradient-text">MERKEZİ</span></h2>
+      <p>SYRANO ile ilgili haberleri ve duyuruları buradan takip et.</p>
+    </div>
+    <div class="notice-grid">
+      <article class="glass notice">
+        <div class="notice-icon">📢</div>
+        <div><h3>SYRANO SMP'ye hoş geldin!</h3><p>Sunucu ve topluluk hakkındaki güncellemeler bu alanda paylaşılacak.</p></div>
+      </article>
+      <article class="glass notice">
+        <div class="notice-icon">💬</div>
+        <div><h3>Discord topluluğu</h3><p>Duyurular ve destek için resmi Discord sunucumuza katılabilirsin.</p></div>
+      </article>
+      <article class="glass notice">
+        <div class="notice-icon">🌐</div>
+        <div><h3>SYRANO web sitesi</h3><p>Profilini oluşturabilir, oyuncu profillerini inceleyebilir ve marketi keşfedebilirsin.</p></div>
+      </article>
+      <article class="glass notice">
+        <div class="notice-icon">✨</div>
+        <div><h3>Yeni güncellemeler</h3><p>Yeni özellikler eklendikçe bu bölüm güncellenecek.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="community" class="community-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">CREATORS & COMMUNITY</div>
+      <h2>TOPLULUĞUN <span class="gradient-text">SAHNEDE.</span></h2>
+      <p>SYRANO'da içerik üreten oyunculara ve topluluk etkinliklerine özel alan.</p>
+    </div>
+    <div class="creator-panel glass">
+      <div class="creator-mark">▶</div>
+      <div class="creator-copy">
+        <span class="mode-kicker">SYRANO CREATORS</span>
+        <h3>YAYINCILAR BURADA BULUŞUYOR</h3>
+        <p>Resmî yayıncı listesi, başvurular açıldığında burada yayınlanacak. Yayıncı olmak istiyorsan Discord topluluğumuza katıl.</p>
+      </div>
+      <a class="btn" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TOPLULUĞA KATIL ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="control">
+  <div class="container">
+    <div class="glass players-panel">
+      <div class="panel-title">
+        <div>
+          <div class="tag">ACCOUNT CENTER</div>
+          <h2 style="margin-top:8px">SYRANO <span class="gradient-text">KONTROL MERKEZİ</span></h2>
+        </div>
+        <span class="player-badge">PLAYER PANEL</span>
+      </div>
+      <p class="muted" style="font-size:13px;line-height:1.8">
+        Hesap bilgilerini ve oyuncu profilini yönetmek için önce giriş yap.
+        Sunucu yönetim işlemleri bu panelden henüz yapılmaz.
+      </p>
+      <button class="btn" style="margin-top:18px" onclick="openProfile()">PROFİL AYARLARI</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>SYRANO SMP</strong> <span class="gradient-text">© 2026</span> · Tüm hakları saklıdır.</div>
+    <div><a href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">DISCORD</a> · <a href="#home">YUKARI ÇIK ↑</a></div>
+  </div>
+</footer>
+
+<!-- GİRİŞ / KAYIT -->
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModals()">×</button>
+    <h2 id="authTitle">Hesabına giriş yap</h2>
+    <p id="authDescription">SYRANO hesabına giriş yap ve profilini yönet.</p>
+    <form id="authForm">
+      <div class="field" id="usernameField" style="display:none">
+        <label>OYUNCU ADI</label>
+        <input id="authUsername" minlength="3" maxlength="20" placeholder="Oyuncu adın">
+      </div>
+      <div class="field">
+        <label>E-POSTA</label>
+        <input id="authEmail" type="email" required placeholder="ornek@mail.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>ŞİFRE</label>
+        <input id="authPassword" type="password" required minlength="6" placeholder="En az 6 karakter" autocomplete="current-password">
+      </div>
+      <button class="btn" type="submit" id="authSubmit">GİRİŞ YAP</button>
+    </form>
+    <button class="btn secondary" onclick="discordLogin()" style="margin-top:10px">DISCORD İLE GİRİŞ</button>
+    <div class="switch-auth" id="authSwitch">Hesabın yok mu? <a href="#" onclick="openAuth('register');return false">Kayıt ol</a></div>
+  </div>
+</div>
+
+<!-- PROFİL DÜZENLE -->
+<div class="modal" id="profileModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModals()">×</button>
+    <h2>Profilini düzenle</h2>
+    <p>SYRANO oyuncu bilgilerini güncelle.</p>
+    <form id="profileForm">
+      <div class="field">
+        <label>OYUNCU ADI</label>
+        <input id="profileUsername" minlength="3" maxlength="20" required>
+      </div>
+      <div class="field">
+        <label>MINECRAFT ADI</label>
+        <input id="profileMinecraft" maxlength="32" placeholder="Minecraft kullanıcı adın">
+      </div>
+      <div class="field">
+        <label>PROFİL FOTOĞRAFI URL</label>
+        <input id="profileAvatar" type="url" placeholder="https://...">
+      </div>
+      <button class="btn" type="submit">KAYDET</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ==============================
+   SYRANO AYARLARI
+   ============================== */
+
+const SUPABASE_URL = "https://kgkqmakxsxunkqqsmlgb.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LFlsUmAKXzvJl1CX7YJctA_NvYzVz0y";
+const DISCORD_INVITE = "https://discord.gg/QU7tncZGu";
+
+// SQL kurulumunda kullandığın kurucu kullanıcı UUID'sini buraya da yaz.
+const SMX_FOUNDER_USER_ID = "BURAYA_SUPABASE_USER_ID";
+
+/* SUNUCU AÇILINCA SADECE BU 3 SATIRI DOLDUR. */
+const MINECRAFT_SERVER_IP = "JAVA_IP_BURAYA";
+const BEDROCK_SERVER_IP = "BEDROCK_IP_BURAYA";
+const BEDROCK_SERVER_PORT = "BEDROCK_PORT_BURAYA";
+
+/* ==============================
+   SUPABASE BAĞLANTISI
+   ============================== */
+
+let smxDB = null;
+let currentUser = null;
+let currentProfile = null;
+let authMode = "login";
+
+if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+  smxDB = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+} else {
+  console.error("Supabase kütüphanesi yüklenemedi.");
+}
+
+/* ==============================
+   GENEL İŞLEMLER
+   ============================== */
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(window.smxToastTimer);
+  window.smxToastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+function toggleMenu() {
+  document.getElementById("navlinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navlinks").classList.remove("open");
+  });
+});
+
+function copyIP(type) {
+  const value = type === "bedrock" ? BEDROCK_SERVER_IP : MINECRAFT_SERVER_IP;
+  if (!value || value.includes("_BURAYA")) {
+    toast("Sunucu açıldığında bağlantı adresi burada yayınlanacak.");
+    return;
+  }
+  navigator.clipboard.writeText(value)
+    .then(() => toast("Sunucu adresi kopyalandı!"))
+    .catch(() => toast("Adres kopyalanamadı."));
+}
+
+document.getElementById("serverAddress").textContent =
+  MINECRAFT_SERVER_IP.includes("_BURAYA") ? "AÇILIŞTA AÇIKLANACAK" : MINECRAFT_SERVER_IP;
+document.getElementById("bedrockAddress").textContent =
+  BEDROCK_SERVER_IP.includes("_BURAYA") ? "AÇILIŞTA AÇIKLANACAK" : BEDROCK_SERVER_IP;
+document.getElementById("bedrockPortLabel").textContent =
+  BEDROCK_SERVER_PORT.includes("_BURAYA") ? "Port: Açılışta açıklanacak" : "Port: " + BEDROCK_SERVER_PORT;
+
+/* ==============================
+   AÇILIŞ ANİMASYONU
+   ============================== */
+
+function hideSMXIntro() {
+  const intro = document.getElementById("intro");
+  if (intro) intro.classList.add("hide");
+}
+
+// Sayfa kaynaklari gec yuklense veya bir CDN yanit vermese bile intro kapanir.
+setTimeout(hideSMXIntro, 2400);
+if (document.readyState === "complete") {
+  setTimeout(hideSMXIntro, 1700);
+} else {
+  window.addEventListener("load", hideSMXIntro, { once: true });
+}
+
+/* ==============================
+   MODALLAR
+   ============================== */
+
+function openAuth(mode) {
+  authMode = mode;
+  document.getElementById("authModal").classList.add("show");
+  document.getElementById("profileModal").classList.remove("show");
+
+  const register = mode === "register";
+  document.getElementById("authTitle").textContent =
+    register ? "SYRANO'ya katıl" : "Hesabına giriş yap";
+  document.getElementById("authDescription").textContent =
+    register ? "Yeni SYRANO hesabını oluştur." : "SYRANO hesabına giriş yap ve profilini yönet.";
+  document.getElementById("authSubmit").textContent =
+    register ? "HESAP OLUŞTUR" : "GİRİŞ YAP";
+  document.getElementById("usernameField").style.display =
+    register ? "grid" : "none";
+  document.getElementById("authUsername").required = register;
+  document.getElementById("authSwitch").innerHTML = register
+    ? 'Zaten hesabın var mı? <a href="#" onclick="openAuth(\'login\');return false">Giriş yap</a>'
+    : 'Hesabın yok mu? <a href="#" onclick="openAuth(\'register\');return false">Kayıt ol</a>';
+}
+
+function openProfile() {
+  if (!currentUser) {
+    openAuth("login");
+    return;
+  }
+  document.getElementById("profileModal").classList.add("show");
+  document.getElementById("authModal").classList.remove("show");
+
+  document.getElementById("profileUsername").value =
+    currentProfile?.username || "";
+  document.getElementById("profileMinecraft").value =
+    currentProfile?.minecraft_username || "";
+  document.getElementById("profileAvatar").value =
+    currentProfile?.avatar_url || "";
+}
+
+function closeModals() {
+  document.querySelectorAll(".modal").forEach(m => m.classList.remove("show"));
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModals();
+  });
+});
+
+/* ==============================
+   KAYIT VE GİRİŞ
+   ============================== */
+
+document.getElementById("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!smxDB) {
+    toast("Supabase bağlantısı kurulamadı.");
+    return;
+  }
+
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const username = document.getElementById("authUsername").value.trim();
+
+  const submit = document.getElementById("authSubmit");
+  submit.disabled = true;
+  submit.textContent = "İŞLENİYOR...";
+
+  try {
+    if (authMode === "register") {
+      if (username.length < 3 || username.length > 20) {
+        throw new Error("Oyuncu adı 3-20 karakter olmalı.");
+      }
+
+      const { data, error } = await smxDB.auth.signUp({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      if (data.user) {
+        if (data.session) {
+          const { error: profileError } = await smxDB
+            .from("profiles")
+            .upsert({
+              id: data.user.id,
+              username,
+              minecraft_username: "",
+              avatar_url: ""
+            }, { onConflict: "id" });
+
+          if (profileError) {
+            console.error(profileError);
+            toast("Hesap açıldı; profil kaydı tamamlanamadı.");
+          } else {
+            toast("SYRANO hesabın oluşturuldu!");
+          }
+        } else {
+          toast("Kayıt oluşturuldu. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.");
+        }
+      }
+    } else {
+      const { error } = await smxDB.auth.signInWithPassword({
+        email,
+        password
+      });
+      if (error) throw error;
+      toast("Giriş başarılı!");
+    }
+
+    closeModals();
+    await loadSession();
+  } catch (error) {
+    toast(error.message || "Bir hata oluştu.");
+  } finally {
+    submit.disabled = false;
+    submit.textContent = authMode === "register" ? "HESAP OLUŞTUR" : "GİRİŞ YAP";
+  }
+});
+
+/* ==============================
+   DISCORD GİRİŞİ
+   Supabase > Authentication > Providers
+   Discord sağlayıcısı etkin olmalı.
+   ============================== */
+
+async function discordLogin() {
+  if (!smxDB) {
+    toast("Supabase bağlantısı kurulamadı.");
+    return;
+  }
+
+  const { error } = await smxDB.auth.signInWithOAuth({
+    provider: "discord",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  if (error) toast(error.message);
+}
+
+/* ==============================
+   OTURUM VE PROFİL
+   ============================== */
+
+async function loadSession() {
+  if (!smxDB) return;
+
+  const { data, error } = await smxDB.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+
+  if (currentUser) {
+    await loadMyProfile();
+  } else {
+    currentProfile = null;
+    renderLoggedOut();
+  }
+}
+
+async function loadMyProfile() {
+  if (!currentUser || !smxDB) return;
+
+  const { data, error } = await smxDB
+    .from("profiles")
+    .select("id, username, minecraft_username, avatar_url")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profil yükleme hatası:", error);
+    toast("Profil bilgileri yüklenemedi.");
+  }
+
+  currentProfile = data || null;
+
+  if (!currentProfile) {
+    currentProfile = {
+      id: currentUser.id,
+      username: currentUser.email?.split("@")[0] || "Oyuncu",
+      minecraft_username: "",
+      avatar_url: ""
+    };
+
+    const { error: insertError } = await smxDB
+      .from("profiles")
+      .upsert(currentProfile, { onConflict: "id" });
+
+    if (insertError) console.error(insertError);
+  }
+
+  renderLoggedIn();
+}
+
+function renderLoggedIn() {
+  const name = currentProfile?.username || "Oyuncu";
+  const minecraft = currentProfile?.minecraft_username || "Minecraft adı eklenmedi";
+  const avatar = currentProfile?.avatar_url ||
+    "https://placehold.co/120x120/101a35/42d9ff?text=SYRANO";
+
+  document.getElementById("myName").textContent = name;
+  document.getElementById("myMinecraft").textContent = minecraft;
+  document.getElementById("myAvatar").src = avatar;
+
+  document.getElementById("loginNav").style.display = "none";
+  document.getElementById("registerNav").textContent = name;
+  document.getElementById("registerNav").onclick = openProfile;
+  document.getElementById("profileLoginBtn").style.display = "none";
+  document.getElementById("editProfileBtn").style.display = "inline-flex";
+  document.getElementById("logoutBtn").style.display = "inline-flex";
+  updateFounderPanelVisibility();
+  loadRankMembers();
+}
+
+function renderLoggedOut() {
+  document.getElementById("myName").textContent = "Henüz giriş yapmadın";
+  document.getElementById("myMinecraft").textContent =
+    "Giriş yaparak SYRANO profilini düzenleyebilirsin.";
+  document.getElementById("myAvatar").src =
+    "https://placehold.co/120x120/101a35/42d9ff?text=SYRANO";
+
+  document.getElementById("loginNav").style.display = "inline-flex";
+  document.getElementById("registerNav").textContent = "KAYIT OL";
+  document.getElementById("registerNav").onclick = () => openAuth("register");
+  document.getElementById("profileLoginBtn").style.display = "inline-flex";
+  document.getElementById("editProfileBtn").style.display = "none";
+  document.getElementById("logoutBtn").style.display = "none";
+  updateFounderPanelVisibility();
+}
+
+/* ==============================
+   PROFİL KAYDETME
+   ============================== */
+
+document.getElementById("profileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!currentUser || !smxDB) {
+    toast("Önce giriş yapmalısın.");
+    return;
+  }
+
+  const username = document.getElementById("profileUsername").value.trim();
+  const minecraft = document.getElementById("profileMinecraft").value.trim();
+  const avatar = document.getElementById("profileAvatar").value.trim();
+
+  if (username.length < 3 || username.length > 20) {
+    toast("Oyuncu adı 3-20 karakter olmalı.");
+    return;
+  }
+
+  const saveButton = e.target.querySelector("button[type=submit]");
+  saveButton.disabled = true;
+  saveButton.textContent = "KAYDEDİLİYOR...";
+
+  try {
+    const { error } = await smxDB
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        username,
+        minecraft_username: minecraft,
+        avatar_url: avatar
+      }, { onConflict: "id" });
+
+    if (error) throw error;
+
+    currentProfile = {
+      ...(currentProfile || {}),
+      id: currentUser.id,
+      username,
+      minecraft_username: minecraft,
+      avatar_url: avatar
+    };
+    renderLoggedIn();
+    closeModals();
+    toast("Profilin güncellendi!");
+    await loadPlayers();
+  } catch (error) {
+    toast(error.message || "Profil kaydedilemedi.");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "KAYDET";
+  }
+});
+
+/* ==============================
+   MARKET RÜTBE SAHİPLERİ + KURUCU PANELİ
+   ============================== */
+function isSMXFounder() {
+  return !!currentUser && SMX_FOUNDER_USER_ID !== "BURAYA_SUPABASE_USER_ID" && currentUser.id === SMX_FOUNDER_USER_ID;
+}
+
+function updateFounderPanelVisibility() {
+  const panel = document.getElementById("founderPanel");
+  if (panel) panel.style.display = isSMXFounder() ? "block" : "none";
+}
+
+async function loadRankMembers() {
+  const publicList = document.getElementById("rankOwnersList");
+  const adminList = document.getElementById("founderRankList");
+  if (!smxDB) {
+    publicList.innerHTML = '<p class="muted">Rütbe listesi şu anda yüklenemiyor.</p>';
+    return;
+  }
+  const { data, error } = await smxDB.from("rank_members").select("id, username, rank, created_at").order("created_at", { ascending: false });
+  if (error) {
+    console.error("Rütbe listesi hatası:", error);
+    publicList.innerHTML = '<p class="muted">Rütbeler yüklenemedi. Supabase rank_members izinlerini kontrol et.</p>';
+    if (adminList) adminList.innerHTML = '<p class="muted">Yönetim listesi yüklenemedi.</p>';
+    return;
+  }
+  publicList.innerHTML = "";
+  if (!data.length) publicList.innerHTML = '<p class="muted">Henüz onaylanmış rütbe sahibi yok.</p>';
+  data.forEach(item => {
+    const row = document.createElement("div"); row.className = "rank-owner";
+    const name = document.createElement("strong"); name.textContent = item.username;
+    const badge = document.createElement("span"); badge.className = "rank-pill"; badge.textContent = item.rank;
+    row.append(name, badge); publicList.appendChild(row);
+  });
+  if (adminList) {
+    adminList.innerHTML = "";
+    if (!data.length) adminList.innerHTML = '<p class="muted">Henüz yönetilecek rütbe yok.</p>';
+    data.forEach(item => {
+      const row = document.createElement("div"); row.className = "founder-row";
+      const label = document.createElement("span"); label.textContent = `${item.username} — ${item.rank}`;
+      const del = document.createElement("button"); del.type = "button"; del.textContent = "SİL";
+      del.addEventListener("click", () => deleteRankMember(item.id, item.username));
+      row.append(label, del); adminList.appendChild(row);
+    });
+  }
+}
+
+async function deleteRankMember(id, username) {
+  if (!isSMXFounder()) return toast("Bu işlem için kurucu yetkisi gerekli.");
+  if (!confirm(`${username} adlı oyuncunun rütbesini kaldırmak istiyor musun?`)) return;
+  const { error } = await smxDB.from("rank_members").delete().eq("id", id);
+  if (error) return toast("Silinemedi: " + error.message);
+  toast("Rütbe kaydı silindi.");
+  await loadRankMembers();
+}
+
+document.getElementById("rankMemberForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isSMXFounder()) return toast("Bu işlem için kurucu yetkisi gerekli.");
+  const username = document.getElementById("rankMemberUsername").value.trim();
+  const rank = document.getElementById("rankMemberRank").value;
+  if (username.length < 2) return toast("Oyuncu adı en az 2 karakter olmalı.");
+  const button = event.target.querySelector("button[type=submit]");
+  button.disabled = true; button.textContent = "EKLENİYOR...";
+  const { error } = await smxDB.from("rank_members").insert({ username, rank });
+  button.disabled = false; button.textContent = "RÜTBE EKLE";
+  if (error) return toast("Eklenemedi: " + error.message);
+  event.target.reset();
+  toast("Rütbe sahibi eklendi!");
+  await loadRankMembers();
+});
+
+/* ==============================
+   ÇIKIŞ
+   ============================== */
+
+async function logout() {
+  if (!smxDB) return;
+
+  const { error } = await smxDB.auth.signOut();
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+  renderLoggedOut();
+  toast("Hesabından çıkış yaptın.");
+}
+
+/* ==============================
+   OYUNCU LİSTESİ
+   ============================== */
+
+async function loadPlayers() {
+  const list = document.getElementById("playerList");
+  const count = document.getElementById("playerCount");
+
+  if (!smxDB) {
+    list.innerHTML = '<p class="muted">Oyuncu listesi için Supabase bağlantısı gerekli.</p>';
+    count.textContent = "Bağlantı yok";
+    return;
+  }
+
+  const { data, error } = await smxDB
+    .from("profiles")
+    .select("username, minecraft_username, avatar_url")
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    list.innerHTML = '<p class="muted">Oyuncular yüklenemedi. Supabase profiles tablosunu kontrol et.</p>';
+    count.textContent = "Yüklenemedi";
+    return;
+  }
+
+  count.textContent = `${data.length} profil`;
+
+  if (!data.length) {
+    list.innerHTML = '<p class="muted">Henüz profil oluşturulmamış. İlk profil seninki olabilir!</p>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(player => {
+    const row = document.createElement("div");
+    row.className = "player";
+
+    const avatar = document.createElement("img");
+    avatar.className = "avatar";
+    avatar.alt = "";
+    avatar.src = player.avatar_url ||
+      "https://placehold.co/80x80/101a35/42d9ff?text=SYRANO";
+    avatar.onerror = () => {
+      avatar.src = "https://placehold.co/80x80/101a35/42d9ff?text=SYRANO";
+    };
+
+    const info = document.createElement("div");
+    info.className = "player-info";
+
+    const username = document.createElement("strong");
+    username.textContent = player.username || "Oyuncu";
+
+    const minecraft = document.createElement("span");
+    minecraft.textContent = player.minecraft_username || "Minecraft adı eklenmedi";
+
+    info.append(username, minecraft);
+
+    row.append(avatar, info);
+    list.appendChild(row);
+  });
+}
+
+/* OYUNCU ARAMA */
+const playerSearchInput = document.getElementById("playerSearch");
+if (playerSearchInput) {
+  playerSearchInput.addEventListener("input", () => {
+    const query = playerSearchInput.value.trim().toLocaleLowerCase("tr-TR");
+    document.querySelectorAll("#playerList .player").forEach(card => {
+      const content = card.textContent.toLocaleLowerCase("tr-TR");
+      card.style.display = content.includes(query) ? "" : "none";
+    });
+  });
+}
+
+/* ==============================
+   BAŞLAT
+   ============================== */
+
+(async function initSMX() {
+  if (!smxDB) {
+    renderLoggedOut();
+    return;
+  }
+
+  await loadSession();
+  await loadPlayers();
+  await loadRankMembers();
+  updateFounderPanelVisibility();
+
+  smxDB.auth.onAuthStateChange(async (_event, session) => {
+    currentUser = session?.user || null;
+
+    if (currentUser) {
+      await loadMyProfile();
+    } else {
+      currentProfile = null;
+      renderLoggedOut();
+      updateFounderPanelVisibility();
+    }
+  });
+})();
+</script>
+
+
+
+
+
+</body>
+</html>
